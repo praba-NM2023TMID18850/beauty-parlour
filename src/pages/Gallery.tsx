@@ -48,7 +48,7 @@ const GalleryPage: React.FC = () => {
       <div className="bg-white shadow-md rounded-lg overflow-hidden h-[300px] flex flex-col justify-between">
         <Slider {...settings}>
   {galleryItems.map((item, index) => (
-    <div key={index} className="px-2">
+    <div key={index} className="px-1">
       <div className="bg-white shadow-md rounded-lg overflow-hidden h-[300px] flex flex-col justify-evenly">
         <div className="overflow-hidden">
           <img

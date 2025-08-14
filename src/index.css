@@ -3,6 +3,7 @@
   line-height: 1.5;
   font-weight: 400;
 
+
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
@@ -72,4 +73,27 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+.custom-navbar .navbar-brand {
+  color: #f8d210 !important; /* Golden brand text */
+  letter-spacing: 1px;
+}
+
+.custom-navbar .custom-link {
+  color: #0d6efd; /* Bootstrap primary */
+  transition: color 0.3s ease;
+}
+
+.custom-navbar .custom-link:hover {
+  color: #f8d210; /* Golden hover */
+}
+/* gallery.css */
+.slick-slide {
+  padding: 0 4px; /* reduce gap */
+}
+
+.slick-list {
+  margin: 0 -4px; /* align slides */
+}
+
+
 

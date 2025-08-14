@@ -53,21 +53,26 @@ const packages: Package[] = [
 
 export default function PriceTable() {
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8 card card-group  g-flex">
+    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <header className="mb-8 text-center card-title">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900" >Our Packages & Prices</h1>
-          <p className="mt-2 text-gray-600">Choose a package that suits you — simple, clear pricing cards.</p>
+        <header className="mb-8 text-center">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
+            Our Packages & Prices
+          </h1>
+          <p className="mt-2 text-gray-600">
+            Choose a package that suits you — simple, clear pricing cards.
+          </p>
         </header>
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 flex">
+        {/* Horizontal scroll container */}
+        <section className="flex gap-6 overflow-x-auto pb-4">
           {packages.map((p) => (
             <article
               key={p.id}
-              className="flex flex-col items-center text-center rounded-2xl bg-white p-6 shadow-md transition-transform hover:-translate-y-1"
+              className="flex-shrink-0 w-64 flex flex-col items-center text-center rounded-2xl bg-white p-6 shadow-md transition-transform hover:-translate-y-1 relative"
             >
               {p.badge && (
-                <div className="absolute bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-medium -mt-10">
+                <div className="absolute bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-medium -top-3">
                   {p.badge}
                 </div>
               )}
@@ -75,18 +80,22 @@ export default function PriceTable() {
               <img
                 src={p.image}
                 alt={`${p.name} package`}
-                className="w-28 h-28 object-cover rounded-full border-4 border-gray-100 shadow-sm mb-4 card-img-top"
+                className="w-28 h-28 object-cover rounded-full border-4 border-gray-100 shadow-sm mb-4"
               />
 
               <h2 className="text-xl font-semibold text-gray-800">{p.name}</h2>
               <p className="mt-1 text-2xl font-bold text-gray-900">{p.price}</p>
-              {p.duration && <p className="text-sm text-gray-500 mt-1">{p.duration}</p>}
+              {p.duration && (
+                <p className="text-sm text-gray-500 mt-1">{p.duration}</p>
+              )}
               {p.features && (
-                <p className="mt-3 text-gray-600 text-sm leading-snug">{p.features}</p>
+                <p className="mt-3 text-gray-600 text-sm leading-snug">
+                  {p.features}
+                </p>
               )}
 
               <button
-                className="mt-6 px-6 py-2 pb-2 rounded-full bg-pink-600 text-black font-medium shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-colors-green"
+                className="mt-6 mb-4 px-6 py-2 rounded-full bg-pink-600 text-white font-medium shadow-sm hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-200 transition-colors"
                 onClick={() => alert(`Selected ${p.name} - ${p.price}`)}
               >
                 Buy Now
